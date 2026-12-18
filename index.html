@@ -204,7 +204,7 @@ h2{font-size:clamp(34px,7vw,62px);font-weight:400;line-height:1.05;margin:16px 0
     <div class="rule"></div>
     <p>And that, princess Ashi, was your little ride with Santa. I hope it left a tiny bit of magic in your heart and an even bigger smile on your face. May your Christmas be as lovely as the joy you bring into my world.</p>
     <p>With a sleigh full of wishes,<br>— uv 💜</p>
-    <button class="action" id="finishSantaCinema" type="button">Back to the Christmas story ✨</button>
+    <button class="action" id="finishSantaCinema" type="button">Tap here to see the next page ✨</button>
   </div>
 </div>
 
@@ -428,7 +428,11 @@ h2{font-size:clamp(34px,7vw,62px);font-weight:400;line-height:1.05;margin:16px 0
   });
   document.getElementById('finishSantaCinema').addEventListener('click',e=>{
     e.stopPropagation();
+    const nextPage=current===pages.length-1?0:current+1;
     closeSantaRide();
+    // The next page is revealed only after the viewer taps this prompt.
+    // goToPage plays the next transition video before showing that page.
+    goToPage(nextPage);
   });
 
   // Swipe left can also advance; tapping remains the main page-turn action.
