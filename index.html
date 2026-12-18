@@ -57,7 +57,7 @@ h2{font-size:clamp(34px,7vw,62px);font-weight:400;line-height:1.05;margin:16px 0
 <body>
 <div id="intro">
   <video id="introVideo" playsinline webkit-playsinline preload="auto">
-    <source src="1000043417.mp4" type="video/mp4">
+    <source src="1000043417(1).mp4" type="video/mp4">
   </video>
   <div class="intro-cover" id="introCover">
     <div class="eyebrow">A winter tale, made with love</div>
@@ -236,7 +236,7 @@ h2{font-size:clamp(34px,7vw,62px);font-weight:400;line-height:1.05;margin:16px 0
   intro.addEventListener('click',e=>{if(!introStarted && e.target!==introVideo)startIntro()});
   introVideo.addEventListener('ended',enterStory);
   introVideo.addEventListener('error',()=>{
-    status.textContent='The intro video could not be loaded. Check that 1000043417.mp4 is in the same folder as index.html.';
+    status.textContent='The intro video could not be loaded. Check that 1000043417(1).mp4 is in the same folder as index.html.';
     cover.style.display='block';
     cover.querySelector('p').textContent='A tiny technical pause — please check the video file and try again.';
     document.getElementById('startIntro').textContent='Try again';
@@ -267,7 +267,7 @@ h2{font-size:clamp(34px,7vw,62px);font-weight:400;line-height:1.05;margin:16px 0
     }
   }
   santaVideo.addEventListener('error',()=>{
-    document.getElementById('santaVideoNote').textContent='Santa’s video could not load. Check that 1000043467.mp4 is beside index.html.';
+    document.getElementById('santaVideoNote').textContent='Santa’s video could not load. Check that 1000043467(1).mp4 is beside index.html.';
   });
   document.getElementById('meetSanta').addEventListener('click',()=>{
     showPage(pages.indexOf(santaPage));
