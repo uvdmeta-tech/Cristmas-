@@ -26,22 +26,22 @@ button{font:inherit}
 #introFade.active{animation:cinematicFade 4.8s ease forwards}
 @keyframes cinematicFade{0%{opacity:0;filter:blur(0)}35%{opacity:.55;filter:blur(5px)}75%{opacity:1;filter:blur(15px)}100%{opacity:1;filter:blur(22px)}}
 #app{position:relative;height:100dvh;min-height:100vh;overflow:hidden;background:radial-gradient(ellipse at 50% 0,#48243d 0,#1b0e20 48%,#09060c 100%)}
+.page-animation{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:center;opacity:.48;pointer-events:none;z-index:0;mix-blend-mode:screen}
+#app:before{z-index:1}
 #app:before{content:"";position:absolute;inset:0;pointer-events:none;opacity:.25;background-image:radial-gradient(#f3d7a8 1px,transparent 1px);background-size:53px 53px;animation:twinkle 7s linear infinite}
 @keyframes twinkle{50%{opacity:.48}}
 .snow{position:fixed;inset:0;pointer-events:none;z-index:4;overflow:hidden}
 .flake{position:absolute;top:-15px;color:#fff8ef;opacity:.7;animation:fall linear infinite;text-shadow:0 0 8px white}
 @keyframes fall{to{transform:translate3d(30px,110vh,0) rotate(360deg)}}
-.page{position:absolute;inset:0;display:none;overflow-y:auto;overscroll-behavior:contain;padding:clamp(24px,6vw,60px) 20px 110px;text-align:center;align-items:center;justify-content:center;flex-direction:column;opacity:0;transform:translateY(16px);transition:opacity .9s ease,transform .9s ease}
-.page.active{display:flex;opacity:1;transform:translateY(0)}
+.page{position:absolute;inset:0;z-index:2;display:none;overflow-y:auto;overscroll-behavior:contain;padding:clamp(24px,6vw,60px) 20px 70px;text-align:center;align-items:center;justify-content:center;flex-direction:column;opacity:0;transform:translateY(16px);filter:blur(0);transition:opacity 1.8s ease,transform 1.8s ease,filter 2.2s ease}
+.page.active{display:flex;opacity:1;transform:translateY(0);filter:blur(0)}
+.page.revealing{opacity:0;filter:blur(18px);transform:scale(1.025) translateY(10px)}
 .page-inner{width:min(100%,720px);margin:auto;position:relative;z-index:2}
 .kicker{font:11px Arial,sans-serif;letter-spacing:.3em;text-transform:uppercase;color:var(--gold)}
 h2{font-size:clamp(34px,7vw,62px);font-weight:400;line-height:1.05;margin:16px 0;color:#f4dfc9;text-shadow:0 4px 30px #000}
 .page p{font-size:clamp(17px,3.9vw,21px);line-height:1.75;color:#eadbd7;max-width:620px;margin:14px auto}
 .lily{font-size:clamp(46px,10vw,76px);margin:18px;filter:drop-shadow(0 0 20px #c48ab5)}
 .rule{width:100px;height:1px;background:linear-gradient(90deg,transparent,var(--gold),transparent);margin:22px auto}
-.nav{position:fixed;z-index:20;bottom:max(16px,env(safe-area-inset-bottom));left:0;right:0;display:flex;justify-content:center;gap:14px;align-items:center;pointer-events:none}
-.nav button{pointer-events:auto;border:1px solid #c9a66b;background:#241326eF;color:#f5dfc6;border-radius:30px;padding:12px 20px;cursor:pointer;backdrop-filter:blur(8px)}
-#counter{font:11px Arial,sans-serif;letter-spacing:.15em;color:#d9c4b4;min-width:60px}
 .frame{width:min(100%,560px);margin:24px auto;border:1px solid #d4b477;padding:8px;border-radius:18px;background:linear-gradient(135deg,#4b293e,#160d19);box-shadow:0 0 35px #c89b5b35}
 .frame video{display:block;width:100%;max-height:56vh;object-fit:contain;background:#050307;border-radius:11px}
 .video-note{font:12px Arial,sans-serif;color:#d9c6b9!important}
@@ -51,6 +51,23 @@ h2{font-size:clamp(34px,7vw,62px);font-weight:400;line-height:1.05;margin:16px 0
 .hidden-message{display:none}
 .hidden-message.show{display:block;animation:reveal 1.5s ease both}
 @keyframes reveal{from{opacity:0;filter:blur(12px);transform:translateY(12px)}to{opacity:1;filter:blur(0);transform:none}}
+
+/* Full-screen, sound-on page transition */
+#pageTransition{position:fixed;inset:0;z-index:100;background:#050307;display:none;align-items:center;justify-content:center;overflow:hidden;opacity:0}
+#pageTransition.show{display:flex;animation:transitionAppear .35s ease forwards}
+#pageTransition video{width:100%;height:100%;object-fit:contain;background:#050307}
+#transitionFallback{position:absolute;inset:0;display:none;place-items:center;text-align:center;padding:24px;color:#f4dfc9;font:14px Arial,sans-serif;background:radial-gradient(ellipse at center,#49203b,#080509)}
+#pageTransition.fallback #transitionFallback{display:grid}
+@keyframes transitionAppear{to{opacity:1}}
+/* Full-screen Santa sleigh ride */
+#santaCinema{position:fixed;inset:0;z-index:200;display:none;background:#020207;align-items:center;justify-content:center;overflow:hidden}
+#santaCinema.show{display:flex}
+#santaCinema video{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;background:#020207}
+#santaCinema .cinema-close{position:absolute;top:max(16px,env(safe-area-inset-top));right:16px;z-index:3;border:1px solid #e8c887;border-radius:30px;padding:9px 15px;color:#fff0d9;background:#170c18cc}
+#santaEndMessage{position:absolute;inset:0;z-index:4;display:none;align-items:center;justify-content:center;flex-direction:column;text-align:center;padding:32px 24px;background:radial-gradient(ellipse at center,#402039ed,#08050df5);color:#f6e4d0}
+#santaEndMessage.show{display:flex;animation:reveal 1.8s ease both}
+#santaEndMessage h2{font-size:clamp(34px,8vw,54px)}
+#santaEndMessage p{font-size:clamp(18px,4.5vw,23px);line-height:1.7;max-width:520px}
 @media(prefers-reduced-motion:reduce){*,*:before,*:after{animation-duration:.01ms!important;transition-duration:.01ms!important}}
 </style>
 </head>
@@ -70,6 +87,7 @@ h2{font-size:clamp(34px,7vw,62px);font-weight:400;line-height:1.05;margin:16px 0
 <div id="introFade"></div>
 
 <main id="app" aria-label="Christmas fairytale">
+  <video id="pageAnimation" class="page-animation" src="1000043486.mp4" autoplay muted loop playsinline webkit-playsinline preload="auto" aria-hidden="true"></video>
   <div class="snow" id="snow"></div>
 
   <section class="page active"><div class="page-inner">
@@ -144,10 +162,12 @@ h2{font-size:clamp(34px,7vw,62px);font-weight:400;line-height:1.05;margin:16px 0
     <h2>Ho Ho Ho, Ashi!</h2><div class="rule"></div>
     <p><strong>Ho Ho Ho! Merry Christmas, Ashi!</strong></p>
     <p>Santa here! I've heard there's a very special girl named Ashi, and I've brought a little Christmas surprise just for her. So, my dear, are you ready for a magical ride? 🎄</p>
-    <div class="frame"><video id="santaVideo" playsinline webkit-playsinline preload="metadata" controls>
-      <source src="1000043467.mp4" type="video/mp4">
-    </video></div>
-    <p class="video-note" id="santaVideoNote">Your Santa surprise · Tap play if it doesn't start automatically.</p>
+    <div class="frame santa-launch-frame">
+      <div class="lily">🛷✨</div>
+      <p>Ready, princess? Santa's sleigh is waiting to take you through the snowy night.</p>
+      <button class="action" id="startSantaRide">🎅🏻 Start Santa's ride</button>
+    </div>
+    <p class="video-note" id="santaVideoNote">Tap the button to watch Santa's ride in full-screen magic.</p>
     <p>Ho ho ho! Keep that lovely smile shining, princess! 💜</p>
   </div></section>
 
@@ -168,9 +188,25 @@ h2{font-size:clamp(34px,7vw,62px);font-weight:400;line-height:1.05;margin:16px 0
   <section class="page"><div class="page-inner"><div class="kicker">The final chapter</div><div class="lily">💜</div><h2>Forever in This Fairytale</h2><div class="rule"></div><p>The snow may settle, the candles may fade, and the kingdom may fall quiet again...</p><p>But this little Christmas story will always have one favourite chapter: the one where you arrived.</p><p><strong>Merry Christmas, Princess Ashi.</strong><br>— uv 💜</p><div class="lily">🎆 ✨ 🎄 ✨ 🎆</div></div></section>
 </main>
 
-<nav class="nav" id="nav" hidden>
-  <button id="prev">← Back</button><span id="counter">01 / 20</span><button id="next">Next →</button>
-</nav>
+<!-- The transition videos cycle in the order listed in the script below. -->
+<div id="pageTransition" aria-hidden="true">
+  <video id="transitionVideo" playsinline webkit-playsinline preload="auto"></video>
+  <div id="transitionFallback">A little Christmas magic... ✨</div>
+</div>
+<div id="santaCinema" aria-hidden="true">
+  <video id="santaCinemaVideo" playsinline webkit-playsinline preload="auto" controls>
+    <source src="1000043467.mp4" type="video/mp4">
+  </video>
+  <button class="cinema-close" id="closeSantaCinema" type="button">Close ✕</button>
+  <div id="santaEndMessage">
+    <div class="lily">🎄💜🎅🏻</div>
+    <h2>Merry Christmas, my little lily!</h2>
+    <div class="rule"></div>
+    <p>And that, princess Ashi, was your little ride with Santa. I hope it left a tiny bit of magic in your heart and an even bigger smile on your face. May your Christmas be as lovely as the joy you bring into my world.</p>
+    <p>With a sleigh full of wishes,<br>— uv 💜</p>
+    <button class="action" id="finishSantaCinema" type="button">Back to the Christmas story ✨</button>
+  </div>
+</div>
 
 <script>
 (() => {
@@ -180,27 +216,101 @@ h2{font-size:clamp(34px,7vw,62px);font-weight:400;line-height:1.05;margin:16px 0
   const status = document.getElementById('introStatus');
   const fade = document.getElementById('introFade');
   const pages = [...document.querySelectorAll('.page')];
-  const nav = document.getElementById('nav');
-  const counter = document.getElementById('counter');
-  let current = 0, introStarted = false, transitioning = false;
+  const transitionLayer = document.getElementById('pageTransition');
+  const transitionVideo = document.getElementById('transitionVideo');
+  const transitionFiles = [
+    '1000043473.mp4',
+    '1000043475.mp4',
+    '1000043474.mp4',
+    '1000043476.mp4'
+  ];
+  let current = 0;
+  let introStarted = false;
+  let transitioning = false;
+  let transitionIndex = 0;
+  let fallbackTimer = null;
 
-  // Gentle snowfall, generated locally (no external libraries).
   const snow = document.getElementById('snow');
   for(let i=0;i<34;i++){
-    const f=document.createElement('span'); f.className='flake'; f.textContent=i%4===0?'✦':'•';
-    f.style.left=Math.random()*100+'%'; f.style.fontSize=(8+Math.random()*12)+'px';
-    f.style.animationDuration=(9+Math.random()*15)+'s'; f.style.animationDelay=(-Math.random()*20)+'s';
+    const f=document.createElement('span');
+    f.className='flake';
+    f.textContent=i%4===0?'✦':'•';
+    f.style.left=Math.random()*100+'%';
+    f.style.fontSize=(8+Math.random()*12)+'px';
+    f.style.animationDuration=(9+Math.random()*15)+'s';
+    f.style.animationDelay=(-Math.random()*20)+'s';
     snow.appendChild(f);
   }
 
-  function showPage(index){
+  function pausePageVideos(){
+    document.getElementById('surpriseVideo').pause();
+    const santaCinemaVideo=document.getElementById('santaCinemaVideo');
+    if(santaCinemaVideo) santaCinemaVideo.pause();
+  }
+
+  function revealPage(index){
     current=Math.max(0,Math.min(pages.length-1,index));
-    pages.forEach((p,i)=>p.classList.toggle('active',i===current));
-    counter.textContent=String(current+1).padStart(2,'0')+' / '+String(pages.length).padStart(2,'0');
-    document.getElementById('prev').disabled=current===0;
-    document.getElementById('next').textContent=current===pages.length-1?'Read again ↺':'Next →';
+    pages.forEach((p,i)=>{
+      p.classList.remove('active','revealing');
+      if(i===current){
+        p.classList.add('active','revealing');
+        // Force the blurred starting frame to render before clearing the blur.
+        void p.offsetWidth;
+        requestAnimationFrame(()=>requestAnimationFrame(()=>p.classList.remove('revealing')));
+      }
+    });
     pages[current].scrollTop=0;
   }
+
+  function finishTransition(){
+    if(!transitioning)return;
+    clearTimeout(fallbackTimer);
+    transitionVideo.pause();
+    transitionLayer.classList.remove('show','fallback');
+    transitionLayer.style.display='none';
+    transitionVideo.removeAttribute('src');
+    transitionVideo.load();
+    revealPage(current);
+    transitioning=false;
+  }
+
+  function goToPage(index){
+    if(transitioning)return;
+    const target=Math.max(0,Math.min(pages.length-1,index));
+    if(target===current)return;
+    pausePageVideos();
+    current=target;
+    transitioning=true;
+    transitionLayer.style.display='flex';
+    transitionLayer.classList.add('show');
+    transitionLayer.classList.remove('fallback');
+
+    const file=transitionFiles[transitionIndex%transitionFiles.length];
+    transitionIndex++;
+    transitionVideo.pause();
+    transitionVideo.removeAttribute('src');
+    transitionVideo.load();
+    transitionVideo.src=file;
+    transitionVideo.currentTime=0;
+    transitionVideo.muted=false;
+    transitionVideo.volume=1;
+    transitionVideo.controls=false;
+    transitionVideo.playsInline=true;
+
+    // play() is called directly from the user's tap, allowing sound on mobile browsers.
+    const playAttempt=transitionVideo.play();
+    if(playAttempt && typeof playAttempt.catch==='function'){
+      playAttempt.catch(()=>{
+        transitionLayer.classList.add('fallback');
+        fallbackTimer=setTimeout(finishTransition,1100);
+      });
+    }
+    // Safety fallback if a file is missing or its ended event never fires.
+    fallbackTimer=setTimeout(()=>{
+      if(transitioning)finishTransition();
+    },18000);
+  }
+
   function enterStory(){
     if(transitioning)return;
     transitioning=true;
@@ -209,11 +319,11 @@ h2{font-size:clamp(34px,7vw,62px);font-weight:400;line-height:1.05;margin:16px 0
       intro.style.display='none';
       fade.classList.remove('active');
       fade.style.opacity='0';
-      nav.hidden=false;
-      showPage(0);
+      revealPage(0);
       transitioning=false;
     },4800);
   }
+
   async function startIntro(){
     if(introStarted)return;
     introStarted=true;
@@ -227,72 +337,112 @@ h2{font-size:clamp(34px,7vw,62px);font-weight:400;line-height:1.05;margin:16px 0
       await introVideo.play();
       status.textContent='Enjoy your little surprise 💜';
     }catch(err){
-      status.textContent='Tap the video to start with sound. If it does not begin, check that both video files are beside index.html.';
+      status.textContent='Tap the video to start with sound. Check that the intro video is beside index.html.';
       introVideo.controls=true;
       introVideo.addEventListener('click',()=>introVideo.play().catch(()=>{}),{once:true});
     }
   }
+
   document.getElementById('startIntro').addEventListener('click',startIntro);
-  intro.addEventListener('click',e=>{if(!introStarted && e.target!==introVideo)startIntro()});
+  intro.addEventListener('click',e=>{
+    if(!introStarted && e.target!==introVideo)startIntro();
+  });
   introVideo.addEventListener('ended',enterStory);
   introVideo.addEventListener('error',()=>{
-    status.textContent='The intro video could not be loaded. Check that 1000043417(1).mp4 is in the same folder as index.html.';
+    status.textContent='The intro video could not be loaded. Check that 1000043417(1).mp4 is beside index.html.';
     cover.style.display='block';
     cover.querySelector('p').textContent='A tiny technical pause — please check the video file and try again.';
     document.getElementById('startIntro').textContent='Try again';
     introStarted=false;
     introVideo.classList.remove('show');
   });
-  document.getElementById('next').addEventListener('click',()=>{
-    if(current===pages.length-1){showPage(0);return;}
-    showPage(current+1);
+
+  transitionVideo.addEventListener('ended',finishTransition);
+  transitionVideo.addEventListener('error',()=>{
+    if(transitioning){
+      transitionLayer.classList.add('fallback');
+      clearTimeout(fallbackTimer);
+      fallbackTimer=setTimeout(finishTransition,900);
+    }
   });
-  document.getElementById('prev').addEventListener('click',()=>showPage(current-1));
-  document.getElementById('openGift').addEventListener('click',()=>{
+
+  // Tapping anywhere on the story page advances it. Interactive controls and videos keep their own actions.
+  document.getElementById('app').addEventListener('click',e=>{
+    if(intro.style.display!=='none' || transitioning)return;
+    if(e.target.closest('button,video,a,input,textarea,select,label'))return;
+    if(e.target.closest('.page'))goToPage(current===pages.length-1?0:current+1);
+  });
+
+  document.getElementById('openGift').addEventListener('click',e=>{
+    e.stopPropagation();
     document.getElementById('giftMessage').classList.add('show');
     document.getElementById('openGift').textContent='A little wish, just for you 💜';
   });
-  // Keep the special video independent; stop it if she leaves its page.
-  const surprise=document.getElementById('surpriseVideo');
-  const santaVideo=document.getElementById('santaVideo');
-  const santaPage=document.getElementById('santaPage');
-  async function playSantaVideo(){
-    if(!santaPage.classList.contains('active'))return;
-    santaVideo.muted=false; santaVideo.volume=1;
-    try{
-      await santaVideo.play();
-      document.getElementById('santaVideoNote').textContent='Santa is here! Enjoy your ride, Ashi 💜';
-    }catch(err){
-      document.getElementById('santaVideoNote').textContent='Tap play on Santa’s video to start with sound.';
-    }
+
+  document.getElementById('meetSanta').addEventListener('click',e=>{
+    e.stopPropagation();
+    goToPage(pages.indexOf(document.getElementById('santaPage')));
+  });
+
+  const santaCinema=document.getElementById('santaCinema');
+  const santaCinemaVideo=document.getElementById('santaCinemaVideo');
+  const santaEndMessage=document.getElementById('santaEndMessage');
+
+  function closeSantaRide(){
+    santaCinemaVideo.pause();
+    santaCinema.classList.remove('show');
+    santaCinema.setAttribute('aria-hidden','true');
+    santaEndMessage.classList.remove('show');
+    santaEndMessage.style.display='none';
+    santaCinemaVideo.currentTime=0;
   }
-  santaVideo.addEventListener('error',()=>{
-    document.getElementById('santaVideoNote').textContent='Santa’s video could not load. Check that 1000043467(1).mp4 is beside index.html.';
+
+  document.getElementById('startSantaRide').addEventListener('click',async e=>{
+    e.stopPropagation();
+    santaEndMessage.classList.remove('show');
+    santaEndMessage.style.display='none';
+    santaCinema.classList.add('show');
+    santaCinema.setAttribute('aria-hidden','false');
+    santaCinemaVideo.currentTime=0;
+    santaCinemaVideo.muted=false;
+    santaCinemaVideo.volume=1;
+    try{
+      await santaCinemaVideo.play();
+    }catch(err){
+      document.getElementById('santaVideoNote').textContent='Tap the play control in the full-screen scene to start Santa’s ride with sound.';
+      santaCinemaVideo.controls=true;
+    }
   });
-  document.getElementById('meetSanta').addEventListener('click',()=>{
-    showPage(pages.indexOf(santaPage));
-    playSantaVideo();
+
+  santaCinemaVideo.addEventListener('ended',()=>{
+    santaEndMessage.style.display='flex';
+    requestAnimationFrame(()=>santaEndMessage.classList.add('show'));
   });
-  document.getElementById('next').addEventListener('click',()=>{
-    if(!pages[13].classList.contains('active'))surprise.pause();
-    if(!santaPage.classList.contains('active'))santaVideo.pause();
-    if(current===pages.length-1){showPage(0);return;}
-    showPage(current+1);
-    playSantaVideo();
+  santaCinemaVideo.addEventListener('error',()=>{
+    document.getElementById('santaVideoNote').textContent='Santa’s video could not load. Make sure 1000043467.mp4 is uploaded beside index.html.';
+    closeSantaRide();
   });
-  document.getElementById('prev').addEventListener('click',()=>{
-    surprise.pause(); santaVideo.pause(); showPage(current-1);
+  document.getElementById('closeSantaCinema').addEventListener('click',e=>{
+    e.stopPropagation();
+    closeSantaRide();
   });
-  // Swipe navigation for touch screens.
+  document.getElementById('finishSantaCinema').addEventListener('click',e=>{
+    e.stopPropagation();
+    closeSantaRide();
+  });
+
+  // Swipe left can also advance; tapping remains the main page-turn action.
   let touchX=0,touchY=0;
-  document.addEventListener('touchstart',e=>{touchX=e.changedTouches[0].clientX;touchY=e.changedTouches[0].clientY},{passive:true});
+  document.addEventListener('touchstart',e=>{
+    touchX=e.changedTouches[0].clientX;
+    touchY=e.changedTouches[0].clientY;
+  },{passive:true});
   document.addEventListener('touchend',e=>{
-    if(nav.hidden || e.target.closest('button,video'))return;
-    const dx=e.changedTouches[0].clientX-touchX,dy=e.changedTouches[0].clientY-touchY;
-    if(Math.abs(dx)>65 && Math.abs(dx)>Math.abs(dy)*1.25){
-      surprise.pause(); santaVideo.pause();
-      showPage(current+(dx<0?1:-1));
-      playSantaVideo();
+    if(intro.style.display!=='none' || transitioning || e.target.closest('button,video,a,input,textarea,select'))return;
+    const dx=e.changedTouches[0].clientX-touchX;
+    const dy=e.changedTouches[0].clientY-touchY;
+    if(Math.abs(dx)>70 && Math.abs(dx)>Math.abs(dy)*1.3 && dx<0){
+      goToPage(current===pages.length-1?0:current+1);
     }
   },{passive:true});
 })();
